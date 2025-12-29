@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(AnugrahAutoApp());
+
+class AnugrahAutoApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'અનુગ્રહ ઓટો એજન્સી',
+      theme: ThemeData(primarySwatch: Colors.deepOrange),
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("અનુગ્રહ ઓટો એજન્સી"),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // સર્ચ બાર
+            Padding(
+              padding: EdgeInsets.all(10),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: "સ્પેરપાર્ટ અથવા ગાડીનું નામ શોધો...",
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+              ),
+            ),
+            
+            // ટ્રાન્સપોર્ટ ટ્રેકિંગ સેક્શન (તમારા માટે ખાસ)
+            Card(
+              margin: EdgeInsets.all(10),
+              color: Colors.blue.shade50,
+              child: ListTile(
+                leading: Icon(Icons.local_shipping, color: Colors.blue),
+                title: Text("ઓર્ડર ટ્રેકિંગ (બિલ્ટી વિગત)"),
+                subtitle: Text("તમારો માલ કયા ટ્રાન્સપોર્ટમાં છે તે જાણો"),
+                onTap: () {
+                  // અહીં ટ્રેકિંગ પેજ ખુલશે
+                },
+              ),
+            ),
+
+            // પ્રોડક્ટ્સ લિસ્ટ (નમૂનો)
+            ListTile(
+              title: Text("પ્રોડક્ટ્સ કેટેગરી"),
+              trailing: Text("બધું જુઓ"),
+            ),
+            // અહીં તમારી બધી વસ્તુઓ ફોટા સાથે દેખાશે...
+          ],
+        ),
+      ),
+    );
+  }
+}
